@@ -49,4 +49,16 @@ public class Business {
   @Column private float stars;
   /** `state` varchar(2) default null. */
   @Column private String state;
+
+  @Column(name = "neighborhood")
+  private String neighborhood;
+
+  @Column(name = "open")
+  private boolean open;
+
+  @Column(name = "attributes")
+  private String attributes;
+
+  @Column(name = "categories")
+  private String categories;
 }

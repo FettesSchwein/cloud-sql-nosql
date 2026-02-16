@@ -137,7 +137,7 @@ public class MySQLTasks {
    */
   private static void q2() {
     dropCustomIndexesOnReviews();
-    String sql = "";
+    String sql = "SELECT user_id FROM reviews WHERE cool = (SELECT MAX(cool) FROM reviews)";
     executeDataManipulationQuery(sql);
     printScannedRows(sql);
   }
@@ -153,7 +153,7 @@ public class MySQLTasks {
    * composite index.
    */
   private static void q3() {
-    String sql = "";
+    String sql = "CREATE INDEX idx_cool ON reviews(cool)";
     executeDataDefinitionQuery(sql);
     printIndexColumnNames("reviews");
   }
@@ -199,7 +199,7 @@ public class MySQLTasks {
    * </pre>
    */
   private static void q4() {
-    String sql = "";
+    String sql = "SELECT user_id FROM reviews WHERE cool = (SELECT MAX(cool) FROM reviews)";
     executeDataManipulationQuery(sql);
     printScannedRows(sql);
   }
@@ -219,7 +219,8 @@ public class MySQLTasks {
    * <p>You are only allowed to edit the sql.
    */
   private static void q5() {
-    String sql = "";
+    String sql =
+        "SELECT name FROM businesses WHERE neighborhood = 'South Side' AND name LIKE '%Coast%' AND business_id NOT IN (SELECT DISTINCT business_id FROM checkins)";
     executeDataManipulationQuery(sql);
   }
 
@@ -236,7 +237,8 @@ public class MySQLTasks {
    * <p>You are only allowed to edit the sql.
    */
   private static void q6() {
-    String sql = "";
+    String sql =
+        "SELECT user_id FROM reviews WHERE user_id IN (SELECT DISTINCT user_id FROM tips) AND cool = (SELECT MAX(cool) FROM reviews WHERE user_id IN (SELECT DISTINCT user_id FROM tips))";
     executeDataManipulationQuery(sql);
   }
 
@@ -249,7 +251,8 @@ public class MySQLTasks {
    * <p>You are only allowed to edit the sql.
    */
   private static void q7() {
-    String sql = "";
+    String sql =
+        "SELECT city FROM businesses GROUP BY city ORDER BY AVG(stars) DESC, city ASC LIMIT 3";
     executeDataManipulationQuery(sql);
   }
 

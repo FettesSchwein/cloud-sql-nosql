@@ -64,3 +64,19 @@
 # query = "<sql_query>" # the SQL query
 # df = pd.read_sql(query, con=engine)
 # df.<method>.to_csv(sys.stdout, encoding='utf-8', <params>)
+from sqlalchemy import create_engine
+import pandas as pd
+import sys
+import os
+
+db_user = os.getenv('USER')
+db_pwd = os.getenv('MYSQL_PWD')
+
+connection_string = f"mysql+pymysql://{db_user}:{db_pwd}@localhost/yelp_db"
+engine = create_engine(connection_string)
+
+query = "SELECT review_count, stars FROM businesses"
+
+df = pd.read_sql(query, con=engine)
+
+df.describe().to_csv(sys.stdout, encoding='utf-8', header=False, float_format='%.2f')
